@@ -8,11 +8,31 @@
 
 > Projeto Final do Bootcamp **Santander – Cibersegurança do Zero à Prática (DIO)**, por **Gabriel Gomes Moura**.
 
+![Bootcamp Santander](https://img.shields.io/badge/Bootcamp-Santander%20%7C%20DIO-EC0000?style=for-the-badge&logo=santander&logoColor=white)
+![Projeto Final](https://img.shields.io/badge/Projeto-Final-6C47FF?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![OWASP Top 10](https://img.shields.io/badge/OWASP-Top%2010-000000?style=for-the-badge&logo=owasp&logoColor=white)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE-ATT%26CK-C8102E?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-2EA44F?style=for-the-badge)
+
 Este repositório parte do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) e o **especializa num mentor de AppSec**: o **GuardAI**. Em vez de responder direto, ele conduz uma análise de segurança como um profissional faria — entende o contexto, encontra a falha, classifica o risco com critério e orienta a correção. **Nenhum modelo foi treinado:** toda a especialização é feita com arquivos (skill, conhecimento e persona).
 
 ### 🔁 A narrativa: do atacante ao defensor
 
 No bootcamp eu construí o **lado atacante** — um laboratório de brute force com Medusa e Kali, que invade um Metasploitable ([repositório](https://github.com/gabrielgomes503-coder/brute-force-medusa-kali)). O GuardAI é o **lado defensor** dessa mesma jornada: um agente que **encontra e explica as vulnerabilidades** antes que um atacante o faça. Atacar para aprender, defender para proteger.
+
+### Como funciona
+
+```mermaid
+flowchart TD
+    U["Estudante pede uma analise de seguranca"] --> A["AGENTS.md (fonte unica de verdade)"]
+    A --> P["agent/persona.md (persona AppSec: contexto antes de agir)"]
+    A --> S["skills/vulnerability-analysis (roteiro + saida padronizada)"]
+    A --> K["agent/knowledge/security-basics.md (CIA, OWASP, CWE, MITRE)"]
+    P --> R["Analise profissional: falha, risco e correcao"]
+    S --> R
+    K --> R
+```
 
 ### O que eu dei ao agente, e por quê
 
