@@ -56,6 +56,8 @@ flowchart TD
 
 Para o agente ficar **atualizado com o mercado**, adicionei a skill `cve-lookup`: quando aparece um componente com versão (ex.: "OpenSSH 4.7"), ele **consulta ao vivo** as bases oficiais (NVD, OSV.dev, GitHub Advisories) e traz o **CVE-ID**, a nota **CVSS** e a **versão que corrige**. A sacada é consultar a fonte na hora, em vez de guardar uma lista que envelhece — assim o GuardAI acompanha o que é descoberto de novo. Acompanha o arquivo de conhecimento `agent/knowledge/cve-cvss.md`, que ensina a ler a nota CVSS.
 
+**Rigor anti-alucinação (v3):** a skill exige o **link direto de cada CVE** (a página real no NVD, não o catálogo genérico) e manda **verificar antes de afirmar** — se não dá para confirmar a página específica, a entrada é marcada como "⚠️ não confirmado". Porque até uma IA de segurança pode gerar um CVE-ID convincente que não existe: confie, mas verifique.
+
 ### ▶️ Como rodar
 
 1. Instale um harness compatível com `AGENTS.md` (ver a seção **Comece em 3 passos** abaixo). No bootcamp usamos o **Hermes**, mas qualquer um da lista funciona.
