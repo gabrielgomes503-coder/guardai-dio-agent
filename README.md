@@ -40,6 +40,8 @@ flowchart TD
 |---------|---------|---------|
 | `skills/vulnerability-analysis/SKILL.md` | A skill nova: o roteiro que o agente segue para analisar segurança | Dá um processo de AppSec profissional, com **saída padronizada** (impacto, probabilidade, severidade) |
 | `skills/vulnerability-analysis/README.md` | Explica a skill para pessoas | Documentação |
+| `skills/cve-lookup/` (SKILL + README) | Skill de consulta de CVE **(v2)** | Busca CVEs **ao vivo** (NVD/OSV/GitHub Advisories) com nota CVSS e versão que corrige — mantém o agente atualizado |
+| `agent/knowledge/cve-cvss.md` | Conhecimento sobre CVE e CVSS **(v2)** | Como ler a nota e as faixas de severidade |
 | `agent/knowledge/security-basics.md` | Base de conhecimento de segurança | Vulnerabilidade/ameaça/risco, **tríade CIA**, OWASP Top 10, CWE, MITRE ATT&CK |
 | `agent/persona.md` | Trecho de persona de AppSec | Faz o agente **pedir contexto antes de agir**, como um especialista |
 | `AGENTS.md` | Linha na tabela de skills + no conhecimento | Faz o agente **saber quando** usar a skill |
@@ -49,6 +51,10 @@ flowchart TD
 ### A melhoria que escolhi
 
 **Saída padronizada de risco.** A skill sempre fecha a análise com o mesmo quadro (vulnerabilidade, técnica MITRE ATT&CK, impacto, probabilidade, severidade), para que casos diferentes possam ser comparados — como num relatório de pentest profissional.
+
+### 🆕 Evolução (v2) — consulta de CVE ao vivo
+
+Para o agente ficar **atualizado com o mercado**, adicionei a skill `cve-lookup`: quando aparece um componente com versão (ex.: "OpenSSH 4.7"), ele **consulta ao vivo** as bases oficiais (NVD, OSV.dev, GitHub Advisories) e traz o **CVE-ID**, a nota **CVSS** e a **versão que corrige**. A sacada é consultar a fonte na hora, em vez de guardar uma lista que envelhece — assim o GuardAI acompanha o que é descoberto de novo. Acompanha o arquivo de conhecimento `agent/knowledge/cve-cvss.md`, que ensina a ler a nota CVSS.
 
 ### ▶️ Como rodar
 
@@ -136,6 +142,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
 | [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Revisa código, configuração ou um cenário com olhar de AppSec e classifica o risco | "Dá uma olhada de segurança nesse meu login em Python?" |
+| [Consulta de CVE](skills/cve-lookup/SKILL.md) | Busca vulnerabilidades conhecidas (CVE/CVSS) de um componente versionado, ao vivo | "O OpenSSH 4.7 tem CVE conhecido?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
